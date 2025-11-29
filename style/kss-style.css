@@ -1,0 +1,569 @@
+html,body
+{
+  width: 100%;
+  height: 98.5%;  
+  padding: 0;
+  margin: 0;
+  background-color: lightgray;
+       
+}
+body
+{
+  overflow-x: hidden;
+}
+nav 
+{
+  width: 100%;
+  height: 40px;
+  background-color: darkslategrey;
+  color: antiquewhite;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 1;
+  font-family: verdana;
+}
+
+#nazwa
+{
+    color: goldenrod;    
+    font-size: 20px;
+    text-decoration: none;
+}
+
+ul.toggle 
+{
+  list-style: none;
+  margin: 3px;
+  padding: 0;
+  display: flex;
+}
+
+ul.toggle li 
+{
+  margin-right: 20px;
+}
+
+ul.toggle li a 
+{
+  text-decoration: none;
+  font-family: verdana;
+  color: antiquewhite;
+}
+
+.menu-icon 
+{
+  font-size: 20px;
+  color: antiquewhite;
+  cursor: pointer;
+  display: none;
+  margin: 3px;
+}
+
+#menu-toggle 
+{
+  display: none;
+}
+
+main
+{
+  position: relative;
+  top: 40px;
+  
+}
+footer 
+{
+    background-color: darkslategrey;
+    color: antiquewhite;
+    padding: 5px;
+    text-align: center;
+    width: 100%;
+    height: 20px;
+    position: fixed;
+    bottom: 0;
+    
+  }
+
+  .animacja {
+    display: inline-block;
+    transition: transform 0.5s ease-in-out;
+    cursor: pointer;
+  }
+
+  .animacja:hover {
+    color: goldenrod;
+  }
+
+  .animacja.active {
+    transform: translateX(calc(-100% + 20px)); 
+  }
+
+
+/* responsywność */
+/*style dla 820px w górę (granica wyświetlania się całego menu)*/
+@media screen and (min-width:820px)
+{  
+
+    nav a:hover
+    {
+        border-bottom: 3px solid goldenrod;
+    }
+
+     .menu-icon
+    {
+        display: none;
+    }
+}
+
+/*style dla 819px w dół*/
+@media screen  and (max-width:819px)
+{
+  
+    nav a:hover
+    {
+        border-bottom: 3px solid goldenrod;
+    }  
+    
+    ul.toggle 
+    {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      background-color: darkslategrey;
+      z-index: 1;
+    }
+  
+    ul.toggle.show 
+    {
+      display: flex;
+    }
+  
+    ul.toggle li 
+    {
+      margin: 4px;
+      text-align: center;
+    }
+  
+    .menu-icon 
+    {
+      display: block;
+    }
+  
+    #menu-toggle:checked + .menu-icon + ul.toggle 
+    {
+      display: flex;
+    }
+  
+    #menu-toggle 
+    {
+      display: none;
+    }
+
+    .animacja.active {
+      transform: translateX(calc(-30% + 20px)); 
+    }
+
+    
+}
+.slider-container {
+  overflow: hidden;
+  width: 100%;
+  height: calc(100vh - 40px);
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  animation: slide-animation 10s infinite;
+  height: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes slide-animation {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-100%);
+  }
+  45% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(-200%);
+  }
+  70% {
+    transform: translateX(-200%);
+  }
+  75% {
+    transform: translateX(-300%);
+  }
+  95% {
+    transform: translateX(-300%);
+  }
+  100% {
+    transform: translateX(-400%);
+  }
+}
+main
+{
+    margin-top: 50px; 
+    margin-bottom: 100px
+}
+
+section
+{
+    margin: 5px;
+}
+#opis
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 2vw;
+    padding: 2.5vw;
+    padding-bottom: 5vw;
+}
+
+.picture
+{
+    width: 380px;
+    height: 250px;
+    margin: 10px;
+}
+
+#firma1
+{
+    background-image:url(../grafika/firma1.jpg);  
+    background-size: contain; 
+}
+
+#firma2
+{
+    background-image:url(../grafika/firma2.jpg);  
+    background-size: contain; 
+}
+
+#firma3
+{
+    background-image:url(../grafika/firma3.jpg);  
+    background-size: contain; 
+}
+
+#firma4
+{
+    background-image:url(../grafika/firma4.jpg);  
+    background-size: contain; 
+}
+.testimonial-container
+{
+    overflow-y: auto;
+    max-height: 300px;
+    border: 1px solid darkslategrey;
+    padding: 10px;
+}
+
+.dodaj-opinie
+{
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.testimonial 
+{
+    margin-bottom: 15px;
+    border-bottom: 1px solid goldenrod;
+    padding-bottom: 10px;
+}
+
+.testimonial h4 
+{
+    margin: 0 0 5px;
+}
+
+.testimonial p 
+{
+    margin: 0;
+}
+
+.ikonka-opinii 
+{
+    font-size: 24px;
+    color: #333;
+}
+
+
+#dodaj
+{
+    margin: 5px;
+    padding: 7px;
+    background-color: goldenrod;
+}
+h1 
+{
+    text-align: center;
+    color: #333;
+}
+.gallery 
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2vw;
+    padding: 2.5vw;
+    padding-bottom: 5vw;
+}
+
+.gallery-item 
+{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+    
+}
+
+.gallery img 
+{
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery img:hover 
+{
+    transform: scale(1.1);
+}
+#popup {
+  display: none;
+  position: fixed;
+  background-color: darkslategrey;
+  color: antiquewhite;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  max-width: 80%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+#close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+.box-overlay{
+  display:table;  
+  width:100%;  
+}
+
+.box-overlay span{
+  display:table-cell;
+  vertical-align:middle;
+  text-align:center;
+  color:red;
+  font-size:1.5em;
+  border-top:2px solid red;
+  border-bottom:2px solid red;
+  font-family:arial;
+  font-weight:bold;  
+  transform:rotate(-15deg);
+  
+}
+body 
+{          
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(../grafika/tloFormularz.jpg);
+    background-size: cover;            
+}
+form 
+{
+    background-color: antiquewhite;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 370px;
+    overflow-y: auto; 
+    max-height: 500px; 
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="checkbox"] {
+    margin-bottom: 8px;
+}
+
+
+
+button 
+{
+    text-transform:uppercase ;
+    letter-spacing: 2px;
+    color: antiquewhite;
+    background-color: darkslategrey;
+    outline: 2px solid antiquewhite;
+    padding: 20px 50px;
+    position: relative;
+    overflow: hidden;
+    transition: color 1s;
+}
+
+button:hover 
+{
+    background-color: goldenrod;
+    color: black;
+}
+
+button::before
+{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50px;
+    width: 0;
+    height: 100%;
+    background-color: goldenrod;
+    transform: skewX(35deg);
+    z-index: -1;
+    transition: width 1s;
+}
+
+button:hover::before
+{
+    width: 150%;
+}
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: darkslategrey;
+  color: antiquewhite;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.close-btn {
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+}
+header 
+{
+    text-align: center;
+    padding: 5px;
+    background-image: url(../grafika/tloKontakt.jpg);
+    background-size: cover;      
+}
+
+h1 
+{
+    color: #333;
+}
+
+section 
+{
+    margin-top: 10px;
+}
+
+h2 
+{
+    color: goldenrod;
+}
+h3 
+{
+    margin: 0;
+}
+
+p 
+{
+    color: #555;
+}
+
+.contact-info 
+{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.contact-info div 
+{
+    flex: 1;
+    margin: 0 10px;
+}
+
+#contact
+{
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: url(../grafika/ozdobny.png);
+    background-repeat: no-repeat;      
+}
+
+
+@media screen and (max-width:810px)
+{  
+    header
+    {
+        display: none;
+    }
+
+    .contact-info 
+    {
+        display: block;
+        justify-content: center;
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,191 @@
+
+h1 
+{
+    text-align: center;
+    color: #333;
+}
+
+/* 
+Style galeri zdjęć
+Komponent Gallery definiuje siatkę obrazów, które są wyświetlane w formie galerii
+
+klasa gallery
+Ustawia galerię jako siatkę, dynamicznie dostosowuje kolumny, dodaje odstępy między elementami, dodaje wewnętrzny padding, dodaje dolny padding
+
+klasa gallery-item
+Wyśrodkowuje elementy w galerii, ustawia elementy jako kontener flexbox, ustawia układ w kolumnie, dodaje efekt przejścia dla obramowania
+
+klasa gallery element img
+Ustawia szerokość obrazu na 100%, automatycznie dostosowuje wysokość, zaokrągla rogi, dodaje cień, dodaje efekt przejścia przy najechaniu 
+
+klasa gallery element img:hover
+Powiększa obraz po najechaniu
+
+Markup:
+<div class="gallery">
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/kopenhaga.jpg" alt="Kopenhaga" data-description="Cena:5632  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Kopenhaga, Dania</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/toronto.jpg" alt="Toronto" data-description="Cena:6643  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Toronto, Kanada</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/praga.jpg" alt="Praga" data-description="Cena:665  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <div class="box-overlay">
+                    <span>PROMOCJA</span>
+                </div>
+                <p>Praga, Czechy</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/berlin.jpg" alt="Berlin" data-description="Cena:334  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Berlin, Niemcy</p>
+            </div>            
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/barcelona.jpg" alt="Barcelona" data-description="Cena:653  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Barcelona, Hiszpania</p>
+            </div>   
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/wuhan.jpg" alt="Wuhan" data-description="Cena:8763  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Wuhan, Chiny</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/rio.jpg" alt="Rio" data-description="Cena:4222  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Rio de Janeiro, Brazylia</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/ateny.jpg" alt="Ateny" data-description="Cena:432  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Ateny, Grecja</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/tokyo.jpg" alt="Tokyo" data-description="Cena:6543  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Tokyo, Japonia</p>
+            </div> 
+            
+            <div id="popup">
+                <div id="close-btn" onclick="galleryHandler.closePopup()">&times;</div>
+                <p id="popup-description"></p>
+            </div>
+              
+              <script src="gallery.js"> </script>
+            
+        </div>
+
+     Styleguide: 4.0
+
+
+*/
+
+.gallery 
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2vw;
+    padding: 2.5vw;
+    padding-bottom: 5vw;
+}
+
+.gallery-item 
+{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+    
+}
+
+.gallery img 
+{
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery img:hover 
+{
+    transform: scale(1.1);
+}
+
+
+
+  /* 
+  Style wyskakującego okna
+  Komponent Popup definiuje okno modalne, które jest ukryte (display: none;) i wyświetla się po aktywacji
+
+  identyfikator popup
+  Ukrywa okno modalne, ustawia pozycję na stałe na ekranie, ustawia kolor tła, ustawia kolor tekstu, dodaje wewnętrzny padding, zaokrągla rogi, dodaje cień, ogranicza maksymalną szerokość, ustawia odległość od góry, ustawia odległość od lewej krawędzi, wyśrodkowuje w pionie i poziomie, ustawia indeks warstwy
+
+  identyfikator close-btn
+  Przycisk zamknięcia
+  Ustawia pozycję absolutną, ustawia odległość od góry, ustawia odległość od prawej krawędzi, zmienia kursor na wskaźnik
+  
+  Markup:
+  <div id="popup">
+                <div id="close-btn" onclick="galleryHandler.closePopup()">&times;</div>
+                <p id="popup-description"></p>
+              </div>
+
+  Styleguide: 4.1
+
+  */
+
+#popup {
+    display: none;
+    position: fixed;
+    background-color: darkslategrey;
+    color: antiquewhite;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    max-width: 80%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+  }
+  #close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+  }
+
+  /* 
+  Style tekstu wkomponowanego w zdjęcie
+
+  klasa box-overlay
+  Ustawia kontener jako tabelę, ustawia szerokość na 100%
+
+  klasa box-overlay element span
+  Ustawia element jako komórkę tabeli, wyśrodkowuje w pionie, wyśrodkowuje w poziomie, ustawia kolor tekstu na czerwony, ustawia rozmiar czcionki, dodaje górną krawędź, dodaje dolną krawędź, ustawia czcionkę, ustawia pogrubienie tekstu, obraca tekst o -15 stopni
+
+  Markup:
+  <div class="box-overlay">
+                    <span>PROMOCJA</span>
+                </div>
+
+    Styleguide: 4.2
+
+  */
+
+  .box-overlay{
+    display:table;  
+    width:100%;  
+  }
+  
+  .box-overlay span{
+    display:table-cell;
+    vertical-align:middle;
+    text-align:center;
+    color:red;
+    font-size:1.5em;
+    border-top:2px solid red;
+    border-bottom:2px solid red;
+    font-family:arial;
+    font-weight:bold;  
+    transform:rotate(-15deg);
+    
+  }

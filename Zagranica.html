@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biuro podróży "Tam i z powrotem 2024"</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/styleGallery.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" id="nazwa">&#129517; Tam i z powrotem</a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+         
+         <ul class="toggle">          
+           <li><a href="oNas.html">O nas</a></li>
+           <li><a href="Polska.html">Wycieczki po Polsce</a></li>
+           <li><a href="Zagranica.html">Wycieczki zagraniczne</a></li>
+           <li><a href="zapisz.html">Zapisz się</a></li>
+           <li><a href="Kontakt.html">Kontakt</a></li>
+         </ul>             
+     </nav>
+
+     <main>
+        <h1>Najczęściej wybierane kierunki zagraniczne</h1>
+
+        <div class="gallery">
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/kopenhaga.jpg" alt="Kopenhaga" data-description="Cena:5632  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Kopenhaga, Dania</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/toronto.jpg" alt="Toronto" data-description="Cena:6643  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Toronto, Kanada</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/praga.jpg" alt="Praga" data-description="Cena:665  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <div class="box-overlay">
+                    <span>PROMOCJA</span>
+                </div>
+                <p>Praga, Czechy</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/berlin.jpg" alt="Berlin" data-description="Cena:334  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Berlin, Niemcy</p>
+            </div>            
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/barcelona.jpg" alt="Barcelona" data-description="Cena:653  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Barcelona, Hiszpania</p>
+            </div>   
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/wuhan.jpg" alt="Wuhan" data-description="Cena:8763  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Wuhan, Chiny</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/rio.jpg" alt="Rio" data-description="Cena:4222  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Rio de Janeiro, Brazylia</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/ateny.jpg" alt="Ateny" data-description="Cena:432  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Ateny, Grecja</p>
+            </div>
+            <div class="gallery-item" onclick="galleryHandler.openPopup(this)">
+                <img src="grafika/tokyo.jpg" alt="Tokyo" data-description="Cena:6543  Opis: Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo excepturi odit et rem saepe quasi ipsum corporis, voluptatem accusamus!">
+                <p>Tokyo, Japonia</p>
+            </div> 
+            
+            <div id="popup">
+                <div id="close-btn" onclick="galleryHandler.closePopup()">&times;</div>
+                <p id="popup-description"></p>
+            </div>
+              
+              <script src="gallery.js"> </script>
+            
+        </div>
+     </main>
+
+     <footer>
+        <div class="animacja">&copy; 2024 Biuro Podróży Tam i z powrotem</div>
+    </footer>
+
+    <script src="footer.js"></script>
+    
+</body>
+</html>

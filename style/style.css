@@ -1,0 +1,240 @@
+html,body
+{
+  width: 100%;
+  height: 98.5%;  
+  padding: 0;
+  margin: 0;
+  background-color: lightgray;
+       
+}
+body
+{
+  overflow-x: hidden;
+}
+
+/* Nav
+Stylizacja paska nawigacyjnego
+
+znacznik nav
+Ustawia szerokość na 100%, ustawia wysokość na 40px, ustawia kolor tła, ustawia kolor tekstu, dodaje wewnętrzny padding, ustawia jako flexbox, rozdziela elementy na końcach, wyśrodkowuje w pionie, ustawia pozycję na stałe, ustawia odległość od góry, ustawia indeks warstwy, ustawia czcionkę
+
+identyfikator nazwa
+Ustawia kolor na złoty, ustawia rozmiar czcionki na 20px, usuwa podkreślenie
+
+znacznik ul.toggle
+Usuwa domyślny styl listy, dodaje margines, usuwa wewnętrzny padding, ustawia jako flexbox
+
+znacznik ul.toggle li
+Dodaje margines po prawej stronie
+
+klasa menu-icon
+Ustawia rozmiar ikony, ustawia kolor tekstu, zmienia kursor na wskaźnik, ukrywa na większych ekranach, dodaje margines
+
+identyfikator menu-toggle
+Ukrywa na większych ekranach
+
+Markup:
+<nav>
+     
+       <a href="index.html" id="nazwa">&#129517; Tam i z powrotem</a>
+       
+       <input type="checkbox" id="menu-toggle">
+       <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        
+        <ul class="toggle">          
+          <li><a href="oNas.html">O nas</a></li>
+          <li><a href="Polska.html">Wycieczki po Polsce</a></li>
+          <li><a href="Zagranica.html">Wycieczki zagraniczne</a></li>
+          <li><a href="zapisz.html">Zapisz się</a></li>
+          <li><a href="Kontakt.html">Kontakt</a></li>
+        </ul>             
+    </nav>
+
+    Styleguide: 1.0
+
+*/
+
+nav 
+{
+  width: 100%;
+  height: 40px;
+  background-color: darkslategrey;
+  color: antiquewhite;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 1;
+  font-family: verdana;
+}
+
+#nazwa
+{
+    color: goldenrod;    
+    font-size: 20px;
+    text-decoration: none;
+}
+
+ul.toggle 
+{
+  list-style: none;
+  margin: 3px;
+  padding: 0;
+  display: flex;
+}
+
+ul.toggle li 
+{
+  margin-right: 20px;
+}
+
+ul.toggle li a 
+{
+  text-decoration: none;
+  font-family: verdana;
+  color: antiquewhite;
+}
+
+.menu-icon 
+{
+  font-size: 20px;
+  color: antiquewhite;
+  cursor: pointer;
+  display: none;
+  margin: 3px;
+}
+
+#menu-toggle 
+{
+  display: none;
+}
+
+main
+{
+  position: relative;
+  top: 40px;
+  
+}
+
+/* 
+Style dla stopki
+
+znacznik footer
+Ustawia kolor tła, ustawia kolor tekstu, dodaje wewnętrzny padding, wyśrodkowuje tekst, ustawia szerokość na 100%, ustawia wysokość na 20px, ustawia pozycję na stałe, ustawia odległość od dołu
+
+klasa animacja
+Ustawia jako blok inline, dodaje efekt przejścia, zmienia kursor na wskaźnik
+
+klasa animacja:hover
+Zmienia kolor tekstu po najechaniu
+
+klasa animacja.active
+Przesuwa element w lewo
+
+Markup:
+<footer>
+        <div class="animacja">&copy; 2024 Biuro Podróży Tam i z powrotem</div>
+    </footer>
+
+    Styleguide: 1.1
+
+*/
+footer 
+{
+    background-color: darkslategrey;
+    color: antiquewhite;
+    padding: 5px;
+    text-align: center;
+    width: 100%;
+    height: 20px;
+    position: fixed;
+    bottom: 0;
+    
+  }
+
+  .animacja {
+    display: inline-block;
+    transition: transform 0.5s ease-in-out;
+    cursor: pointer;
+  }
+
+  .animacja:hover {
+    color: goldenrod;
+  }
+
+  .animacja.active {
+    transform: translateX(calc(-100% + 20px)); 
+  }
+
+
+/* responsywność */
+/*style dla 820px w górę (granica wyświetlania się całego menu)*/
+@media screen and (min-width:820px)
+{  
+
+    nav a:hover
+    {
+        border-bottom: 3px solid goldenrod;
+    }
+
+     .menu-icon
+    {
+        display: none;
+    }
+}
+
+/*style dla 819px w dół*/
+@media screen  and (max-width:819px)
+{
+  
+    nav a:hover
+    {
+        border-bottom: 3px solid goldenrod;
+    }  
+    
+    ul.toggle 
+    {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      background-color: darkslategrey;
+      z-index: 1;
+    }
+  
+    ul.toggle.show 
+    {
+      display: flex;
+    }
+  
+    ul.toggle li 
+    {
+      margin: 4px;
+      text-align: center;
+    }
+  
+    .menu-icon 
+    {
+      display: block;
+    }
+  
+    #menu-toggle:checked + .menu-icon + ul.toggle 
+    {
+      display: flex;
+    }
+  
+    #menu-toggle 
+    {
+      display: none;
+    }
+
+    .animacja.active {
+      transform: translateX(calc(-30% + 20px)); 
+    }
+
+    
+}

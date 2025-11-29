@@ -1,0 +1,90 @@
+/* 
+Style slajdera
+
+klasa slider-contaainer
+Ukrywa treść, która wychodzi poza kontener, ustawia szerokość na 100%, ustawia wysokość na 100% wysokości ekranu minus 40px, ustawia pozycję
+
+klasa slides
+Ustawia elementy jako kontener flexbox, dodaje animację przesuwania slajdów, ustawia wysokość na 100%
+
+klasa slide
+Ustawia minimalną szerokość na 100%, ustawia model pudełkowy
+
+klasa slide element img
+Ustawia szerokość obrazu na 100%, ustawia wysokość obrazu na 100%, dopasowuje obraz do wymiarów elementu, ustawia obraz jako element blokowy
+
+Markup:
+<main>
+      <div class="slider-container">
+            <div class="slides">
+              <div class="slide"><img src="grafika/miasto.jpg" alt="Zabytkowe miasta"></div>
+              <div class="slide"><img src="grafika/gory.jpg" alt="Górskie wytchnienie"></div>
+              <div class="slide"><img src="grafika/morze.jpg" alt="Morska bryza"></div>
+              <div class="slide"><img src="grafika/jezioro.jpg" alt="Odpoczynek nad jeziorem"></div>
+              
+            </div>
+        </div>
+      
+    </main>
+
+    Styleguide: 2.0
+
+
+
+*/
+.slider-container {
+      overflow: hidden;
+      width: 100%;
+      height: calc(100vh - 40px);
+      position: relative;
+    }
+
+    .slides {
+      display: flex;
+      animation: slide-animation 10s infinite;
+      height: 100%;
+    }
+
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes slide-animation {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      20% {
+        transform: translateX(0);
+      }
+      25% {
+        transform: translateX(-100%);
+      }
+      45% {
+        transform: translateX(-100%);
+      }
+      50% {
+        transform: translateX(-200%);
+      }
+      70% {
+        transform: translateX(-200%);
+      }
+      75% {
+        transform: translateX(-300%);
+      }
+      95% {
+        transform: translateX(-300%);
+      }
+      100% {
+        transform: translateX(-400%);
+      }
+    }
+
+   

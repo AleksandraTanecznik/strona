@@ -1,0 +1,185 @@
+main
+{
+    margin-top: 50px; 
+    margin-bottom: 100px
+}
+
+section
+{
+    margin: 5px;
+}
+
+/* 
+Style dla głównej części strony
+
+identyfikator opis
+Ustawia jako siatkę CSS, dynamicznie dostosowuje kolumny, dodaje odstępy między elementami, dodaje wewnętrzny padding, dodaje dolny padding
+
+klasa picture
+Ustawia szerokość na 380px, ustawia wysokość na 250px, dodaje margines
+
+identyfikator firma1, firma2, firma3, firma4
+Ustawia obraz tła, dopasowuje obraz do wymiarów
+
+Markup:
+<section >
+           
+            <h2 id="onas">Kilka słów o nas...</h2>                        
+               <div id="opis">                    
+                    <p> 
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Soluta doloremque veniam eum, harum atque unde itaque deserunt eaque optio inventore minima accusamus a repellendus neque! Quidem doloremque necessitatibus velit blanditiis! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe reprehenderit non molestiae, ut ipsam quo praesentium ea vero ab velit cumque aliquam et magnam eos eaque fugit magni. Ad, libero?                  
+                    </p>
+                    <div class="picture" id="firma1"></div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Id minima quam tempore itaque dolorem. Exercitationem minus adipisci debitis nemo reprehenderit cum eum, quo dolore, aperiam magnam, quaerat asperiores cupiditate laudantium. Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, deserunt non. Ducimus quibusdam voluptas ipsam doloribus sapiente sunt illum laborum exercitationem eum, facere quae dolores libero non necessitatibus fuga laboriosam.                   
+                    </p>
+                    <div class="picture" id="firma2"></div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia magni veniam culpa temporibus odit quisquam dolores, illo nisi quis similique nesciunt voluptas, optio aperiam sequi voluptate commodi! Vero, est magnam!                    
+                    </p>
+                    <div class="picture" id="firma3"></div>
+                    <p>
+                        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Itaque, molestias quod voluptas nihil voluptates tenetur, consequuntur reiciendis tempora dolores magni fugit rerum amet impedit, quo aspernatur expedita eum error totam.                  
+                    </p>
+                    <div class="picture" id="firma4"></div>
+                </div>
+       
+        </section>
+
+        Styleguide: 3.0
+
+*/
+
+#opis
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 2vw;
+    padding: 2.5vw;
+    padding-bottom: 5vw;
+}
+
+.picture
+{
+    width: 380px;
+    height: 250px;
+    margin: 10px;
+}
+
+#firma1
+{
+    background-image:url(../grafika/firma1.jpg);  
+    background-size: contain; 
+}
+
+#firma2
+{
+    background-image:url(../grafika/firma2.jpg);  
+    background-size: contain; 
+}
+
+#firma3
+{
+    background-image:url(../grafika/firma3.jpg);  
+    background-size: contain; 
+}
+
+#firma4
+{
+    background-image:url(../grafika/firma4.jpg);  
+    background-size: contain; 
+}
+
+/* 
+Style dla części z opiniami
+
+klasa testimonial-container
+Dodaje pionowe przewijanie, ustawia maksymalną wysokość, dodaje obramowanie, dodaje wewnętrzny padding
+
+klasa dodaj-opinie
+Dodaje pionowe przewijanie, dodaje wewnętrzny padding
+
+klasa testimonial
+Dodaje margines na dole, dodaje dolne obramowanie, dodaje wewnętrzny padding na dole
+
+klasa testimonial h4
+Dodaje margines na dole
+
+klasa testimonial p
+Resetuje marginesy
+
+identyfikator dodaj
+Dodaje margines na zewnątrz, dodaje wewnętrzny padding, ustawia kolor tła
+
+Markup:
+<section>
+            <h2>Opinie Klientów <span class="ikonka-opinii">★</span></h2>
+            <div class="testimonial-container" id="testimonial-container">
+                <div class="testimonial">
+                  <h3>Opinia klienta 1</h3>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor turpis sit amet diam imperdiet, at laoreet orci aliquam. Fusce non odio nec leo posuere fermentum non in dolor.</p>
+                </div>
+                <div class="testimonial">
+                  <h3>Opinia klienta 2</h3>
+                  <p>Integer eu nunc id est fermentum aliquet. Nulla facilisi. In hac habitasse platea dictumst. Nullam vitae arcu vel metus tristique semper eu nec tellus.</p>
+                </div>
+            </div>
+            
+              <div class="add-testimonial">
+                <h3>Dodaj własną opinię &#128172;</h3>
+                <form id="testimonial-form">
+                  <textarea name="testimonial" placeholder="Twoja opinia" cols="50"></textarea><br>
+                  <input type="text" name="author" placeholder="Twoje imię">
+                  <input type="submit" value="Dodaj opinię" id="dodaj">
+                </form>
+              </div>
+              </section>
+Styleguide: 3.1
+
+*/
+
+.testimonial-container
+{
+    overflow-y: auto;
+    max-height: 300px;
+    border: 1px solid darkslategrey;
+    padding: 10px;
+}
+
+.dodaj-opinie
+{
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.testimonial 
+{
+    margin-bottom: 15px;
+    border-bottom: 1px solid goldenrod;
+    padding-bottom: 10px;
+}
+
+.testimonial h4 
+{
+    margin: 0 0 5px;
+}
+
+.testimonial p 
+{
+    margin: 0;
+}
+
+.ikonka-opinii 
+{
+    font-size: 24px;
+    color: #333;
+}
+
+
+#dodaj
+{
+    margin: 5px;
+    padding: 7px;
+    background-color: goldenrod;
+}
+

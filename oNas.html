@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biuro podróży "Tam i z powrotem 2024"</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/styleUs.css">
+    
+    <style>
+      footer
+      {
+        max-width: 100%;
+        position: sticky;
+        bottom: 0;
+      }
+    
+    </style>
+</head>
+<body>
+    <nav>
+     
+        <a href="index.html" id="nazwa">&#129517; Tam i z powrotem </a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+         
+         <ul class="toggle">          
+           <li><a href="oNas.html">O nas</a></li>
+           <li><a href="Polska.html">Wycieczki po Polsce</a></li>
+           <li><a href="Zagranica.html">Wycieczki zagraniczne</a></li>
+           <li><a href="zapisz.html">Zapisz się</a></li>
+           <li><a href="Kontakt.html">Kontakt</a></li>
+         </ul>             
+    </nav>
+
+    <main>
+           
+        <section >
+           
+            <h2 id="onas">Kilka słów o nas...</h2>                        
+               <div id="opis">                    
+                    <p> 
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Soluta doloremque veniam eum, harum atque unde itaque deserunt eaque optio inventore minima accusamus a repellendus neque! Quidem doloremque necessitatibus velit blanditiis! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe reprehenderit non molestiae, ut ipsam quo praesentium ea vero ab velit cumque aliquam et magnam eos eaque fugit magni. Ad, libero?                  
+                    </p>
+                    <div class="picture" id="firma1"></div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Id minima quam tempore itaque dolorem. Exercitationem minus adipisci debitis nemo reprehenderit cum eum, quo dolore, aperiam magnam, quaerat asperiores cupiditate laudantium. Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, deserunt non. Ducimus quibusdam voluptas ipsam doloribus sapiente sunt illum laborum exercitationem eum, facere quae dolores libero non necessitatibus fuga laboriosam.                   
+                    </p>
+                    <div class="picture" id="firma2"></div>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia magni veniam culpa temporibus odit quisquam dolores, illo nisi quis similique nesciunt voluptas, optio aperiam sequi voluptate commodi! Vero, est magnam!                    
+                    </p>
+                    <div class="picture" id="firma3"></div>
+                    <p>
+                        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Itaque, molestias quod voluptas nihil voluptates tenetur, consequuntur reiciendis tempora dolores magni fugit rerum amet impedit, quo aspernatur expedita eum error totam.                  
+                    </p>
+                    <div class="picture" id="firma4"></div>
+                </div>
+       
+        </section>
+        
+        <section>
+            <h2>Opinie Klientów <span class="ikonka-opinii">★</span></h2>
+            <div class="testimonial-container" id="testimonial-container">
+                <div class="testimonial">
+                  <h3>Opinia klienta 1</h3>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor turpis sit amet diam imperdiet, at laoreet orci aliquam. Fusce non odio nec leo posuere fermentum non in dolor.</p>
+                </div>
+                <div class="testimonial">
+                  <h3>Opinia klienta 2</h3>
+                  <p>Integer eu nunc id est fermentum aliquet. Nulla facilisi. In hac habitasse platea dictumst. Nullam vitae arcu vel metus tristique semper eu nec tellus.</p>
+                </div>
+            </div>
+            
+              <div class="add-testimonial">
+                <h3>Dodaj własną opinię &#128172;</h3>
+                <form id="testimonial-form">
+                  <textarea name="testimonial" placeholder="Twoja opinia" cols="50"></textarea><br>
+                  <input type="text" name="author" placeholder="Twoje imię">
+                  <input type="submit" value="Dodaj opinię" id="dodaj">
+                </form>
+              </div>
+            
+          
+ 
+               
+
+
+               
+              <script>
+                /**
+/**
+ * Funkcja wywoływana po załadowaniu całego dokumentu HTML.
+ * @callback domContentLoadedCallback
+ * @returns {void}
+ */
+
+/**
+ * Funkcja ładowania opinii z localStorage przy ładowaniu strony.
+ * @function
+ * @param {Object[]} storedTestimonials - Tablica przechowująca opinie w localStorage.
+ * @param {HTMLElement} testimonialContainer - Kontener na opinie.
+ * @returns {void}
+ */
+ const loadTestimonials = function(storedTestimonials, testimonialContainer) {};
+
+/**
+ * Funkcja obsługi przesłania formularza opinii.
+ * @function
+ * @param {Event} event - Zdarzenie przesłania formularza.
+ * @returns {void}
+ */
+document.getElementById("testimonial-form").addEventListener("submit", function(event) {});
+
+/**
+ * Funkcja dodająca nową opinię do kontenera i zapisująca ją do localStorage.
+ * @function
+ * @param {string} testimonialText - Treść opinii.
+ * @param {string} authorName - Imię autora opinii.
+ * @returns {void}
+ */
+const addTestimonial = function(testimonialText, authorName) {};
+                document.addEventListener("DOMContentLoaded", function() {
+                  // Ładowanie opinii z localStorage przy ładowaniu strony
+                  var storedTestimonials = JSON.parse(localStorage.getItem("testimonials")) || [];
+                  var testimonialContainer = document.getElementById("testimonial-container");
+            
+                  storedTestimonials.forEach(function(testimonial) {
+                    var testimonialElement = document.createElement("div");
+                    testimonialElement.className = "testimonial";
+                    testimonialElement.innerHTML = "<h3>" + testimonial.author + "</h3><p>" + testimonial.text + "</p>";
+                    testimonialContainer.appendChild(testimonialElement);
+                  });
+                });
+            
+                document.getElementById("testimonial-form").addEventListener("submit", function(event) {
+                  event.preventDefault();
+                  var testimonialText = document.getElementsByName("testimonial")[0].value;
+                  var authorName = document.getElementsByName("author")[0].value;
+            
+                  if (testimonialText.trim() !== "" && authorName.trim() !== "") {
+                    var newTestimonial = document.createElement("div");
+                    newTestimonial.className = "testimonial";
+                    newTestimonial.innerHTML = "<h3>" + authorName + "</h3><p>" + testimonialText + "</p>";
+            
+                    document.querySelector(".testimonial-container").appendChild(newTestimonial);
+            
+                    // Zapisywanie opinii do localStorage
+                    var storedTestimonials = JSON.parse(localStorage.getItem("testimonials")) || [];
+                    storedTestimonials.push({ author: authorName, text: testimonialText });
+                    localStorage.setItem("testimonials", JSON.stringify(storedTestimonials));            
+                   
+                    document.getElementById("testimonial-form").reset();
+                  } else {
+                    alert("Wypełnij wszystkie pola formularza.");
+                  }
+                });
+              </script>
+            
+        </section>
+    </main>
+
+    <footer>
+      <div class="animacja">&copy; 2024 Biuro Podróży Tam i z powrotem</div>
+  </footer>
+
+  <script src="footer.js"></script>
+
+    
+      
+</body>
+</html>

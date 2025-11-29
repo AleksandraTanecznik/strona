@@ -1,0 +1,134 @@
+/* 
+Style strony do kontaktu
+
+znacznik header
+Ustawia tekst na środku, dodaje wewnętrzne odstępy, ustawia obraz jako tło, dopasowuje wielkość obrazu
+
+znacznik h1
+Ustawia kolor tekstu na #333
+
+znacznik section
+Dodaje zewnętrzny górny margines
+
+znacznik h2
+Ustawia kolor tekstu na goldenrod
+
+znacznik h3
+Ustawia zewnętrzny margines
+
+znacznik p
+Ustawia kolor tekstu na #555
+
+klasa contact-info
+Ustawia kontenery flexbox, rozkłada elementy równomiernie w poziomie, dodaje margines na górze
+
+znacznik div w klasie contact-info
+Wypełnia dostępne miejsce w kontenerze flexbox, dodaje margines między elementami
+
+identyfikator contact
+Dodaje wewnętrzny padding, ustawia kontenery flexbox, ustawia kierunek układu w kolumnie, wycentrowuje elementy w pionie, wycentrowuje elementy w poziomie, ustawia obraz jako tło, wyłącza powtarzanie obrazu
+
+Markup:
+<main>
+        <header>
+            <h1>Biuro podróży Tam i z powrotem</h1>
+            <p>Zrealizuj swoje marzenia podróżnicze z nami!</p>
+        </header>
+    
+        <section id="contact">
+            <h2>Masz pytania?</h2>           
+            
+            <div class="contact-info">
+                <div>
+                    <h3>Skontaktuj się z nami..</h3>   <br>                 
+                    <p>Telefon: (00) 123 456 789 <br><br>
+                    Email: info@travel.com</p>
+                </div>
+    
+                <div>
+                    <h3>..lub odwiedź naszą placówkę</h3>
+                    <p>ul. Przykład 456<br>35-123 Rzeszów</p>
+                    
+                </div>
+                <div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10859.752436337913!2d22.001233662134812!3d50.03833697018493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473cfae3cc14d449%3A0xd2240d31b33eb2ed!2zUnplc3rDs3c!5e0!3m2!1spl!2spl!4v1705780693648!5m2!1spl!2spl" width="460" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>    
+            
+        </section>
+    </main>
+
+Styleguide: 6.0
+
+*/
+header 
+{
+    text-align: center;
+    padding: 5px;
+    background-image: url(../grafika/tloKontakt.jpg);
+    background-size: cover;      
+}
+
+h1 
+{
+    color: #333;
+}
+
+section 
+{
+    margin-top: 10px;
+}
+
+h2 
+{
+    color: goldenrod;
+}
+h3 
+{
+    margin: 0;
+}
+
+p 
+{
+    color: #555;
+}
+
+.contact-info 
+{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.contact-info div 
+{
+    flex: 1;
+    margin: 0 10px;
+}
+
+#contact
+{
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: url(../grafika/ozdobny.png);
+    background-repeat: no-repeat;      
+}
+
+
+@media screen and (max-width:810px)
+{  
+    header
+    {
+        display: none;
+    }
+
+    .contact-info 
+    {
+        display: block;
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
